@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="container">
+      <h1>To Do List</h1>
+
+      
+      <div class="input-group">
+        <input
+          v-model="nuevaTarea"
+          @keyup.enter="agregarTarea"
+          type="text"
+          placeholder="Nueva tarea..."
+        />
+        <button @click="agregarTarea">Añadir</button>
+      </div>
+
+      
+      <div class="filtros">
+        <button
+          v-for="filtro in filtros"
+          :key="filtro.valor"
+          :class="{ activo: filtroActual === filtro.valor }"
+          @click="filtroActual = filtro.valor"
+        >
+          {{ filtro.etiqueta }}
+        </button>
+      </div>
+
+      
+      <p class="contador">
+        {{ tareasPendientes }} tarea(s) pendiente(s) de {{ tareas.length }}
+      </p>
+
+      
+      <ul v-if="tareasFiltradas.length > 0">
+        <li
+          v-for="tarea in tareasFiltradas"
+          :key="tarea.id"
+          :class="{ completada: tarea.completada }"
+        >
+          <input
+            type="checkbox"
+            :checked="tarea.completada"
+            @change="toggleTarea(tarea.id)"
+          />
+          <span>{{ tarea.texto }}</span>
+          <button class="btn-eliminar" @click="eliminarTarea(tarea.id)">✕</button>
+        </li>
+      </ul>
+      <p v-else class="vacio">No hay tareas que mostrar.</p>
+
+      
+      <button
+        v-if="hayCompletadas"
+        class="btn-limpiar"
+        @click="limpiarCompletadas"
+      >
+        Eliminar completadas
+      </button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
